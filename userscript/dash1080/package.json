@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "dependencies": { "mediabunny": "1.66.7" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

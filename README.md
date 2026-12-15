@@ -1,5 +1,15 @@
 # Bilibili Video Saver
 
+## 新增：1080P 有声 MP4（独立油猴脚本 1.0.0）
+
+从 [最新发布](https://github.com/yangyyyy15/bilibili-video-saver-edge/releases/latest) 选择 `Bilibili-1080P.user.js`，用 Tampermonkey 导入。登录 B 站后刷新普通视频页，点击左下角的「下载 1080P」，选择保存位置。下载中再次点击可取消。请使用支持文件保存选择器的桌面版 Edge 或 Chrome。
+
+此脚本可与原版共存。它请求当前账号有权播放的普通 1080P（DASH 视频轨 80）和 AAC 音轨，分块读取并在本地合并为 MP4。缺少目标轨道时会提示失败。已验证本地模拟分块和合成，尚未验证真实账号全程下载。下方单文件限制仅适用于原版脚本和扩展。
+
+源码位于 `userscript/dash1080`。进入该目录执行 `npm ci` 和 `node build.mjs` 可重建安装文件。内含 [Mediabunny 1.66.7 源码对应版本](https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.7.tgz)，适用 [MPL-2.0](userscript/dash1080/Mediabunny-LICENSE.txt)。
+
+## 原版下载工具
+
 下载当前 B 站视频分 P，使用当前登录账号可播放的画质。提供 Edge 扩展和 Tampermonkey 油猴脚本两种形式，均直接使用 B 站 API 和视频 CDN，不经过第三方解析站。
 
 ![油猴脚本悬浮图标和下载菜单](docs/images/bilibili-video-saver-userscript.png)
